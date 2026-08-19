@@ -1,0 +1,33 @@
+/* .navbar-toggler {
+  border: 2px solid white !important;
+} */
+
+/* .navbar-toggler-icon {
+  filter: invert(1);
+} */
+
+
+.main-content{
+    flex:1;
+    padding:25px;
+    margin-left:0;
+    min-height:calc(100vh - 64px);
+    background:#f5f7fb;
+}
+
+.dashboard-content{
+    width:100%;
+}
+
+@media(max-width:768px){
+
+    .main-content{
+        padding:15px;
+    }
+
+    .sidebar{
+        width:100%;
+        position:relative;
+        height:auto;
+    }
+}

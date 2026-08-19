@@ -1,0 +1,108 @@
+.add-employee-page{
+
+    background:#f5f7fb;
+
+    min-height:100vh;
+
+}
+
+.progress-wrapper{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+.step{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    width:110px;
+
+}
+
+.circle{
+
+    width:36px;
+
+    height:36px;
+
+    border-radius:50%;
+
+    background:#e7e7ff;
+
+    color:#666;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:600;
+
+}
+
+.active .circle{
+
+    background:#635BFF;
+
+    color:white;
+
+}
+
+.step p{
+
+    margin-top:10px;
+
+    font-size:13px;
+
+    text-align:center;
+
+}
+
+.line{
+
+    flex:1;
+
+    height:3px;
+
+    background:#e6e6e6;
+
+    margin:0 8px;
+
+}
+
+.custom-input{
+
+    height:48px;
+
+    border-radius:12px;
+
+    border:1px solid #ececec;
+
+    background:#fafafa;
+
+}
+
+.custom-input:focus{
+
+    border-color:#635BFF;
+
+    box-shadow:none;
+
+}
+
+.card{
+
+    border-radius:20px !important;
+
+}
+

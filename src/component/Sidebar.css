@@ -1,0 +1,35 @@
+.sidebar{
+    background:#081b3b;
+    min-height:100vh;
+    padding:20px 10px;
+}
+
+.sidebar .btn{
+    color:#d5d9e3;
+    border-radius:10px;
+    padding:12px 15px;
+    transition:.3s;
+    font-size:15px;
+}
+
+.sidebar .btn:hover{
+    background:#14305c;
+    color:#fff;
+}
+
+.active-menu{
+    background:linear-gradient(90deg,#6d5dfc,#1ea7ff);
+    color:#fff !important;
+}
+
+.sidebar small{
+    display:block;
+    margin:15px 0 10px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.sidebar .collapse .btn{
+    font-size:14px;
+    padding:8px 15px;
+}
