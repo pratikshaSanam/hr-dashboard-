@@ -1,6 +1,7 @@
 import React from "react";
 
 function DocumentsInformation({ employee, handleChange, handleFiles, removeDocument,errors }) {
+  
   return (
     <div>
 

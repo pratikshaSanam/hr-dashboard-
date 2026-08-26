@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Pagination from "../common/Pagination";
+import usePagination from "../../hooks/usePagination";
 
-function Recentsemp() {
+function RecentEmployees() {
 
   const navigate = useNavigate();
 
   const [employees, setEmployees] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  
 
-  const recordsPerPage = 4;
 
   // Get employees from Local Storage
   useEffect(() => {
@@ -46,17 +47,12 @@ function Recentsemp() {
 
 
   // Pagination
-  const lastIndex = currentPage * recordsPerPage;
-  const firstIndex = lastIndex - recordsPerPage;
-
-  const currentRecords = recentEmployees.slice(
-    firstIndex,
-    lastIndex
-  );
-
-  const totalPages = Math.ceil(
-    recentEmployees.length / recordsPerPage
-  );
+  const {
+  currentPage,
+  setCurrentPage,
+  totalPages,
+  currentItems,
+} = usePagination(recentEmployees, 4);
 
 
   return (
@@ -122,9 +118,9 @@ function Recentsemp() {
 
             <tbody>
 
-              {currentRecords.length > 0 ? (
+              {currentItems.length > 0 ? (
 
-                currentRecords.map((emp) => (
+                currentItems.map((emp) => (
 
                   <tr key={emp.id}>
 
@@ -248,102 +244,11 @@ function Recentsemp() {
 
         {/* Pagination */}
 
-        {recentEmployees.length > recordsPerPage && (
-
-          <nav className="mt-3">
-
-            <ul className="pagination justify-content-end mb-0">
-
-
-              {/* Previous */}
-
-              <li
-                className={`page-item ${
-                  currentPage === 1
-                    ? "disabled"
-                    : ""
-                }`}
-              >
-
-                <button
-                  className="page-link"
-                  onClick={() =>
-                    setCurrentPage(
-                      currentPage - 1
-                    )
-                  }
-                >
-
-                  Previous
-
-                </button>
-
-              </li>
-
-
-              {/* Page Numbers */}
-
-              {[...Array(totalPages)].map(
-                (_, index) => (
-
-                  <li
-                    key={index}
-                    className={`page-item ${
-                      currentPage === index + 1
-                        ? "active"
-                        : ""
-                    }`}
-                  >
-
-                    <button
-                      className="page-link"
-                      onClick={() =>
-                        setCurrentPage(
-                          index + 1
-                        )
-                      }
-                    >
-
-                      {index + 1}
-
-                    </button>
-
-                  </li>
-
-                )
-              )}
-
-
-              {/* Next */}
-
-              <li
-                className={`page-item ${
-                  currentPage === totalPages
-                    ? "disabled"
-                    : ""
-                }`}
-              >
-
-                <button
-                  className="page-link"
-                  onClick={() =>
-                    setCurrentPage(
-                      currentPage + 1
-                    )
-                  }
-                >
-
-                  Next
-
-                </button>
-
-              </li>
-
-            </ul>
-
-          </nav>
-
-        )}
+        <Pagination
+  currentPage={currentPage}
+  totalPages={totalPages}
+  onPageChange={setCurrentPage}
+/>
 
       </div>
 
@@ -353,4 +258,4 @@ function Recentsemp() {
 
 }
 
-export default Recentsemp;
+export default RecentEmployees;

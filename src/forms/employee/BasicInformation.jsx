@@ -1,10 +1,12 @@
+
 import React from "react";
-import { useState } from "react";
 
+function BasicInformation({ employee, handleChange, errors }) {
+ console.log("EMPLOYEE PROP RECEIVED:", employee);
+  console.log("Is employee undefined?", employee === undefined);
+  console.log("EMPLOYEE PROP RECEIVED:", JSON.stringify(employee));
 
-function BasicInformation({ employee, handleChange,errors }) {
-  
-
+ 
   return (
     <div className="card border-0 shadow-sm rounded-4 p-4">
 
@@ -197,3 +199,5 @@ Date of Birth
 }
 
 export default BasicInformation;
+
+

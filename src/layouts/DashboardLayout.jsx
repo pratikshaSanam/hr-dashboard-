@@ -1,11 +1,7 @@
 import React from "react";
 
-
-import '../component/dashboard.css';
-
-import '../component/Sidebar.css';
-import Header from "./Header";
-import Sidebar from "./Sidebar";
+import Header from "../components/layout/Header";
+import Sidebar from "../components/layout/Sidebar";
 import { Outlet } from "react-router-dom";
 
 

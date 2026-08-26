@@ -1,28 +1,35 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import EmployeeViewModal from "./EmployeeViewModal";
+import EmployeeViewModal from "../../components/employees/EmployeeViewModal";
+import Pagination from "../../components/common/Pagination";
+import usePagination from "../../hooks/usePagination";
 
 function EmployeeList() {
+
   const navigate = useNavigate();
 
   const [employees, setEmployees] = useState([]);
   const [search, setSearch] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
 
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [showViewModal, setShowViewModal] = useState(false);
 
- const [selectedEmployee, setSelectedEmployee] = useState(null);
-const [showViewModal, setShowViewModal] = useState(false);
-
-const recordsPerPage = 5;
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem("employees")) || [];
+    const data =
+      JSON.parse(localStorage.getItem("employees")) || [];
+
     setEmployees(data);
   }, []);
 
+
   const deleteEmployee = (id) => {
+
     if (window.confirm("Delete this employee?")) {
-      const updated = employees.filter((emp) => emp.id !== id);
+
+      const updated = employees.filter(
+        (emp) => emp.id !== id
+      );
 
       setEmployees(updated);
 
@@ -33,36 +40,33 @@ const recordsPerPage = 5;
     }
   };
 
+
+  // 1. Filter employees
   const filteredEmployees = employees.filter((emp) =>
-  emp.name.toLowerCase().includes(search.toLowerCase())
-);
-
-const lastIndex = currentPage * recordsPerPage;
-const firstIndex = lastIndex - recordsPerPage;
-
-const currentEmployees = filteredEmployees.slice(
-  firstIndex,
-  lastIndex
-);
-
-const totalPages = Math.ceil(
-  filteredEmployees.length / recordsPerPage
-);
+    emp.name.toLowerCase().includes(search.toLowerCase())
+  );
 
 
+  // 2. Pagination
+  const {
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    currentItems,
+  } = usePagination(filteredEmployees, 5);
 
 
+  // View employee
+  const handleCloseView = () => {
+    setShowViewModal(false);
+    setSelectedEmployee(null);
+  };
 
-const handleCloseView = () => {
-  setShowViewModal(false);
-  setSelectedEmployee(null);
-};
 
-const handleView = (employee) => {
-  setSelectedEmployee(employee);
-  setShowViewModal(true);
-};
-  
+  const handleView = (employee) => {
+    setSelectedEmployee(employee);
+    setShowViewModal(true);
+  };
 
   return (
     <div className="container-fluid">
@@ -149,8 +153,9 @@ const handleView = (employee) => {
 
               <tbody>
 
-                {currentEmployees.length > 0 ? (
-  currentEmployees.map((emp) => (
+                {currentItems.length > 0 ? (
+
+  currentItems.map((emp) => (
 
                     <tr key={emp.id}>
 
@@ -226,55 +231,11 @@ const handleView = (employee) => {
               </tbody>
 
             </table>
-            {filteredEmployees.length > recordsPerPage && (
-  <nav className="mt-4">
-    <ul className="pagination justify-content-end">
-
-      <li
-        className={`page-item ${
-          currentPage === 1 ? "disabled" : ""
-        }`}
-      >
-        <button
-          className="page-link"
-          onClick={() => setCurrentPage(currentPage - 1)}
-        >
-          Previous
-        </button>
-      </li>
-
-      {[...Array(totalPages)].map((_, index) => (
-        <li
-          key={index}
-          className={`page-item ${
-            currentPage === index + 1 ? "active" : ""
-          }`}
-        >
-          <button
-            className="page-link"
-            onClick={() => setCurrentPage(index + 1)}
-          >
-            {index + 1}
-          </button>
-        </li>
-      ))}
-
-      <li
-        className={`page-item ${
-          currentPage === totalPages ? "disabled" : ""
-        }`}
-      >
-        <button
-          className="page-link"
-          onClick={() => setCurrentPage(currentPage + 1)}
-        >
-          Next
-        </button>
-      </li>
-
-    </ul>
-  </nav>
-)}
+         <Pagination
+  currentPage={currentPage}
+  totalPages={totalPages}
+  onPageChange={setCurrentPage}
+/>
 
           </div>
 

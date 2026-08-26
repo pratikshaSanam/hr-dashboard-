@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "../component/Sidebar.css";
+import "./Sidebar.css";
 
 function Sidebar() {
   const navigate = useNavigate();

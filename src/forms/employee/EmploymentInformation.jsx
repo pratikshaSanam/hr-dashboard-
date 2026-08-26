@@ -12,6 +12,8 @@ function EmploymentInformation({ employee, handleChange , errors}) {
   "Operations",
   "Admin",
 ];
+
+
   return (
     <div className="card border-0 shadow-sm rounded-4 p-4">
 

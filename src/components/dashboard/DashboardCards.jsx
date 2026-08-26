@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import "../component/Cardsdata.css";
+import "./DashboardCards.css";
 
-function Cardsdata() {
+function DashboardCards() {
 
   const [employees, setEmployees] = useState([]);
 
@@ -326,4 +326,4 @@ function Cardsdata() {
   );
 }
 
-export default Cardsdata;
+export default DashboardCards;
